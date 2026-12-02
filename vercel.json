@@ -9,7 +9,7 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https://dpdlab1.slt.lk; connect-src 'self' https://sdesk-backend-3d54a66fbc5b.herokuapp.com https://dpdlab1.slt.lk wss://dpdlab1.slt.lk https://dpdlab1.slt.lk:8448 wss://dpdlab1.slt.lk:8448 https://cdn.jsdelivr.net; form-action 'self' https://login.microsoftonline.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self';" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://dpdlab1.slt.lk; connect-src 'self' https://sdesk-backend-3d54a66fbc5b.herokuapp.com https://dpdlab1.slt.lk wss://dpdlab1.slt.lk https://dpdlab1.slt.lk:8448 wss://dpdlab1.slt.lk:8448; form-action 'self' https://login.microsoftonline.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self';" },
         { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
