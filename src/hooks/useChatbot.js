@@ -9,10 +9,12 @@ const useChatbot = () => {
     const [clarification, setClarification] = useState(null); // { question, options }
     const [analysisResult, setAnalysisResult] = useState(null); // { category, priority, etc. }
 
-    const API_URL = buildUrl(CHATBOT_API_BASE, '/api/ticket');
+    // Only construct chatbot API URL when VITE_CHATBOT_API_BASE_URL is configured (avoids hardcoded lab server fallback)
+    const API_URL = CHATBOT_API_BASE ? buildUrl(CHATBOT_API_BASE, '/api/ticket') : '';
 
     const analyzeDescription = async (description) => {
-        if (!description || description.trim().length < 5) return;
+        // Skip chatbot analysis gracefully if no chatbot API base URL is configured
+        if (!API_URL || !description || description.trim().length < 5) return;
 
         setLoading(true);
         setError(null);
@@ -55,6 +57,8 @@ const useChatbot = () => {
     };
 
     const respondToClarification = async (selection, currentDescription) => {
+        // Skip clarification request gracefully if no chatbot API base URL is configured
+        if (!API_URL) return;
         setLoading(true);
         setError(null);
 
