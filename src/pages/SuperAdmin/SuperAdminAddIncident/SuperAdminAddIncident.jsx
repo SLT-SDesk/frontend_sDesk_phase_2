@@ -23,7 +23,8 @@ const SuperAdminAddIncident = () => {
     {
       service_number: user?.serviceNum || "ADMIN001", // Use logged-in user's serviceNum or fallback
       user_name: user?.name || "Admin User",
-      email: user?.email || "admin@company.com",
+      // Removed hardcoded fallback sample email so test emails are not exposed in the JS bundle
+      email: user?.email || "",
     },
   ];
 

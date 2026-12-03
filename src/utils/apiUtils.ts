@@ -3,7 +3,8 @@ export const getApiBaseUrl = (): string => {
 };
 
 export const getChatbotApiBaseUrl = (): string => {
-    return (import.meta as any).env?.VITE_CHATBOT_API_BASE_URL || "https://dpdlab1.slt.lk:8448";
+    // Removed hardcoded lab server fallback URL so production does not depend on a lab host; configure via VITE_CHATBOT_API_BASE_URL
+    return (import.meta as any).env?.VITE_CHATBOT_API_BASE_URL || "";
 };
 
 export const buildUrl = (base: string, endpoint: string): string => {

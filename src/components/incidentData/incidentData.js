@@ -12,7 +12,8 @@ const incidentData = {
       tpNumber: '0703456523',
       name: 'Dilani Urenikkia',
       designation: 'Senior Assistant Engineer A7',
-      email: 'dilaniums@slt.com.lk',
+      // Removed hardcoded sample email so sample emails are not kept in source code
+      email: '',
     },
  
   ],

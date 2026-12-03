@@ -25,7 +25,8 @@ const TechnicianAddIncident = () => {
     {
       service_number: user?.serviceNum || "TECH001", // Use logged-in user's serviceNum or fallback
       user_name: user?.name || "Technical Officer User",
-      email: user?.email || "technicalofficer@company.com",
+      // Removed hardcoded fallback sample email so test emails are not exposed in the JS bundle
+      email: user?.email || "",
     },
   ];
 
