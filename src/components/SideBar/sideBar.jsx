@@ -33,6 +33,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
   };
 
   const location = useLocation();
+  const pathname = location?.pathname ?? "";
 
   React.useEffect(() => {
     if (isOpen) {
@@ -81,7 +82,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                 <Link
                   to={`/${role}/AdminDashBoard`}
                   className={
-                    location.pathname === `/${role}/AdminDashBoard`
+                    pathname === `/${role}/AdminDashBoard`
                       ? "active"
                       : ""
                   }
@@ -99,7 +100,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                     <Link
                       to={`/${role}/kpi-helpdesk`}
                       className={
-                        location.pathname === `/${role}/kpi-helpdesk`
+                        pathname === `/${role}/kpi-helpdesk`
                           ? "active"
                           : ""
                       }
@@ -112,7 +113,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                     <Link
                       to={`/${role}/LoggingTimeLine`}
                       className={
-                        location.pathname === `/${role}/LoggingTimeLine`
+                        pathname === `/${role}/LoggingTimeLine`
                           ? "active"
                           : ""
                       }
@@ -125,7 +126,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                     <Link
                       to={`/${role}/roster`}
                       className={
-                        location.pathname === `/${role}/roster` ? "active" : ""
+                        pathname === `/${role}/roster` ? "active" : ""
                       }
                       onClick={closeSidebar}
                     >
@@ -136,7 +137,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                     <Link
                       to={`/${role}/sla-settings`}
                       className={
-                        location.pathname === `/${role}/sla-settings`
+                        pathname === `/${role}/sla-settings`
                           ? "active"
                           : ""
                       }
@@ -157,8 +158,8 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                   className={
                     (
                       role === "superAdmin"
-                        ? location.pathname === "/superAdmin/manageteamadmin"
-                        : location.pathname === `/${role}/AdminUserList`
+                        ? pathname === "/superAdmin/manageteamadmin"
+                        : pathname === `/${role}/AdminUserList`
                     )
                       ? "active"
                       : ""
@@ -174,7 +175,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                     <Link
                       to="/superAdmin/SuperAdminCategory"
                       className={
-                        location.pathname === "/superAdmin/SuperAdminCategory"
+                        pathname === "/superAdmin/SuperAdminCategory"
                           ? "active"
                           : ""
                       }
@@ -187,7 +188,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                     <Link
                       to="/superAdmin/SuperAdminLocation"
                       className={
-                        location.pathname === "/superAdmin/SuperAdminLocation"
+                        pathname === "/superAdmin/SuperAdminLocation"
                           ? "active"
                           : ""
                       }
@@ -205,7 +206,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
               <Link
                 to="/technician/TechnicianDashboard"
                 className={
-                  location.pathname === "/technician/TechnicianDashboard"
+                  pathname === "/technician/TechnicianDashboard"
                     ? "active"
                     : ""
                 }
@@ -221,7 +222,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                 <Link
                   to="/technician/TechnicalOfficers"
                   className={
-                    location.pathname === "/technician/TechnicalOfficers"
+                    pathname === "/technician/TechnicalOfficers"
                       ? "active"
                       : ""
                   }
@@ -264,16 +265,20 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                     }
                     return (
                       <>
-                        <Link
+                        <a
+                          href="#incidents"
                           className={
-                            incidentPaths.includes(location.pathname)
+                            incidentPaths.includes(pathname)
                               ? "active"
                               : ""
                           }
-                          onClick={closeSidebar}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setIsIncidentsOpen((prev) => !prev);
+                          }}
                         >
                           <FaAnchor /> Incidents
-                        </Link>
+                        </a>
                         <span onClick={toggleIncidents}>
                           {isIncidentsOpen ? <FaChevronUp /> : <FaChevronDown />}
                         </span>
@@ -288,7 +293,8 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                         <Link
                           to="/superAdmin/SuperAdminAllIncidents"
                           className={
-                            location.pathname === "/superAdmin/AdminAllIncidents"
+                            pathname === "/superAdmin/SuperAdminAllIncidents" ||
+                            pathname === "/superAdmin/AdminAllIncidents"
                               ? "active"
                               : ""
                           }
@@ -308,7 +314,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                               : "/superAdmin/SuperAdminAddIncident"
                         }
                         className={
-                          location.pathname ===
+                          pathname ===
                             (role === "admin"
                               ? "/admin/AdminAddIncident"
                               : role === "technician" || role === "teamLeader"
@@ -332,7 +338,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                                 : "/technician/TechnicianAllTeam"
                             }
                             className={
-                              location.pathname ===
+                              pathname ===
                                 (role === "admin"
                                   ? "/admin/AdminMyTeamIncidentViewAll"
                                   : "/technician/TechnicianAllTeam")
@@ -355,7 +361,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                                     : "/technician/TechnicianMyAssignedInsidents"
                                 }
                                 className={
-                                  location.pathname ===
+                                  pathname ===
                                     (role === "admin"
                                       ? "/admin/AdminMyAssignedIncidents"
                                       : "/technician/TechnicianMyAssignedInsidents")
@@ -380,7 +386,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                               : "/superAdmin/SuperAdminMyReportedIncidents"
                         }
                         className={
-                          location.pathname ===
+                          pathname ===
                             (role === "admin"
                               ? "/admin/AdminMyReportedIncidents"
                               : role === "technician" || role === "teamLeader"
@@ -404,7 +410,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                 <Link
                   to="/user/UserViewIncident"
                   className={
-                    location.pathname === "/user/UserViewIncident"
+                    pathname === "/user/UserViewIncident"
                       ? "active"
                       : ""
                   }
@@ -417,7 +423,7 @@ const SideBar = ({ role, isOpen, closeSidebar }) => {
                 <Link
                   to="/user/UserAddIncident"
                   className={
-                    location.pathname === "/user/UserAddIncident"
+                    pathname === "/user/UserAddIncident"
                       ? "active"
                       : ""
                   }

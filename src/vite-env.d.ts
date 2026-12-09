@@ -2,6 +2,9 @@
 
 interface ImportMetaEnv {
   readonly VITE_API_BASE_URL: string
+  readonly VITE_CHATBOT_API_URL?: string
+  readonly VITE_CHATBOT_API_BASE_URL?: string
+  readonly VITE_SOCKET_URL?: string
   readonly VITE_APP_URL: string
   readonly VITE_MICROSOFT_CLIENT_ID: string
   readonly VITE_MICROSOFT_TENANT_ID: string

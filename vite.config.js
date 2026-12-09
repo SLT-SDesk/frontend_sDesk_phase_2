@@ -1,13 +1,28 @@
-import { defineConfig } from "vite";
+import process from "node:process";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    port: 3000,
-  },
-  build: {
-    sourcemap: false,
-  },
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+  const chatbotTarget =
+    env.VITE_CHATBOT_API_URL ||
+    env.VITE_CHATBOT_API_BASE_URL ||
+    "http://127.0.0.1:5000";
+
+  return {
+    plugins: [react()],
+    server: {
+      port: 3000,
+      proxy: {
+        "/api": {
+          target: chatbotTarget,
+          changeOrigin: true,
+        },
+      },
+    },
+    build: {
+      sourcemap: false,
+    },
+  };
 });

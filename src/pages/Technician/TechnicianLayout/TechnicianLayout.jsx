@@ -11,7 +11,7 @@ const TechnicianLayout = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const user = useAppSelector(state => state.auth.user);
     const role = user?.role;
-    const sidebarRole = user.position;
+    const sidebarRole = user?.position;
     const loading = useAppSelector(state => state.auth.loading);
     const navigate = useNavigate();
     const dispatch = useAppDispatch();

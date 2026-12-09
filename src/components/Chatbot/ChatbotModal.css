@@ -169,6 +169,15 @@
     animation: pulse 1.5s infinite ease-in-out;
 }
 
+.chatbot-error-text {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 12px;
+    font-size: 0.9em;
+    color: #c53030;
+    font-weight: 500;
+}
+
 @keyframes pulse {
     0% {
         opacity: 0.6;
