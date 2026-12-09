@@ -2,7 +2,7 @@ import React from "react";
 import "./ChatbotModal.css";
 import { IoMdChatbubbles, IoMdClose, IoMdHelpCircle } from "react-icons/io";
 
-const ChatbotModal = ({ question, options, onSelect, onClose }) => {
+const ChatbotModal = ({ question, options = [], onSelect, onClose }) => {
     return (
         <div className="chatbot-modal-overlay">
             <div className="chatbot-modal-content">
@@ -11,7 +11,7 @@ const ChatbotModal = ({ question, options, onSelect, onClose }) => {
                         <IoMdChatbubbles />
                     </div>
                     <h3>SDesk Assistant</h3>
-                    <button className="chatbot-modal-close" onClick={onClose} aria-label="Close">
+                    <button type="button" className="chatbot-modal-close" onClick={onClose} aria-label="Close">
                         <IoMdClose />
                     </button>
                 </div>
@@ -21,13 +21,14 @@ const ChatbotModal = ({ question, options, onSelect, onClose }) => {
                         <p className="chatbot-question">{question}</p>
                     </div>
                     <div className="chatbot-options-container">
-                        {options.map((option, index) => {
+                        {(options || []).map((option, index) => {
                             const label = typeof option === "string" ? option : option.label;
                             const value = typeof option === "string" ? option : option;
 
                             return (
                                 <button
                                     key={index}
+                                    type="button"
                                     className="chatbot-option-btn"
                                     onClick={() => onSelect(value)}
                                 >

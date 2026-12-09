@@ -92,9 +92,9 @@ const IncidentDetails = ({
             if (!subCat.categoryItems) continue;
 
             for (const item of subCat.categoryItems) {
-              const itemName = item.name.trim().toLowerCase();
+              const itemName = item.name?.trim().toLowerCase() || '';
               // Check for exact match or strong partial match
-              if (itemName === resultCat || itemName.includes(resultCat) || resultCat.includes(itemName)) {
+              if (itemName && (itemName === resultCat || itemName.includes(resultCat) || resultCat.includes(itemName))) {
                 foundItem = item;
                 break;
               }
@@ -115,31 +115,37 @@ const IncidentDetails = ({
         } else {
           console.warn(`Category '${analysisResult.category}' not found in nested dataset.`);
           // Try to match against main or sub category names as fallback
+          let fallbackMatched = false;
           for (const mainCat of categoryDataset) {
             const mainName = mainCat.name?.trim().toLowerCase() || '';
-            if (mainName.includes(resultCat) || resultCat.includes(mainName)) {
+            if (mainName && (mainName.includes(resultCat) || resultCat.includes(mainName))) {
               console.log("Matched against main category:", mainCat);
               handleCategorySelect({
                 name: mainCat.name,
                 number: mainCat.id || mainCat.code
               });
-              return;
+              fallbackMatched = true;
+              break;
             }
 
             if (!mainCat.subCategories) continue;
             for (const subCat of mainCat.subCategories) {
               const subName = subCat.name?.trim().toLowerCase() || '';
-              if (subName.includes(resultCat) || resultCat.includes(subName)) {
+              if (subName && (subName.includes(resultCat) || resultCat.includes(subName))) {
                 console.log("Matched against subcategory:", subCat);
                 handleCategorySelect({
                   name: subCat.name,
                   number: subCat.id || subCat.code
                 });
-                return;
+                fallbackMatched = true;
+                break;
               }
             }
+            if (fallbackMatched) break;
           }
-          console.warn(`No category match found for '${analysisResult.category}'`);
+          if (!fallbackMatched) {
+            console.warn(`No category match found for '${analysisResult.category}'`);
+          }
         }
       }
 
@@ -228,9 +234,8 @@ const IncidentDetails = ({
   };
 
   const handleDescriptionBlur = () => {
-    // Only trigger if description has enough content and we haven't already analyzed this exact text
-    // (For simplicity, just trigger on blur if length > 5)
-    if (formData.description && formData.description.length > 5) {
+    // Only trigger if description has enough content (5+ non-whitespace characters)
+    if (formData.description && formData.description.trim().length >= 5) {
       analyzeDescription(formData.description);
     }
   };
@@ -312,6 +317,7 @@ const IncidentDetails = ({
             required
           />
           {chatbotLoading && <span className="chatbot-loading-text">Analyzing...</span>}
+          {chatbotError && <span className="chatbot-error-text">{chatbotError}</span>}
         </div>
         <div className="AddInicident-content2-IncidentDetails-Container3">
           <div className="AddInicident-content2-IncidentDetails-Container3-dropdown-container">
