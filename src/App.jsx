@@ -123,10 +123,6 @@ function App() {
                 path="SuperAdminMyReportedIncidents"
                 element={<SuperAdminReportedMyIncidents />}
               />
-              <Route
-                path="SuperAdminAddIncident"
-                element={<SuperAdminAddIncident />}
-              />
               <Route path="sla-settings" element={<SlaSettings />} />
               <Route path="roster" element={<Roster />} />
             </Route>

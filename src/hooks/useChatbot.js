@@ -3,18 +3,56 @@ import axios from 'axios';
 
 import { CHATBOT_API_BASE, buildUrl } from '../utils/apiUtils';
 
+const getTicketApiUrl = () => {
+    const base = (CHATBOT_API_BASE || '').trim();
+    if (!base) {
+        return '/api/ticket';
+    }
+    return base.endsWith('/api/ticket') ? base : buildUrl(base, '/api/ticket');
+};
+
 const useChatbot = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [clarification, setClarification] = useState(null); // { question, options }
     const [analysisResult, setAnalysisResult] = useState(null); // { category, priority, etc. }
 
-    // Only construct chatbot API URL when VITE_CHATBOT_API_BASE_URL is configured (avoids hardcoded lab server fallback)
-    const API_URL = CHATBOT_API_BASE ? buildUrl(CHATBOT_API_BASE, '/api/ticket') : '';
+    const API_URL = getTicketApiUrl();
+
+    const handleChatbotResponse = (data, clearClarificationOnResolve = false) => {
+        if (!data || typeof data !== 'object') {
+            setError("Unexpected response from SDesk Assistant.");
+            return;
+        }
+
+        if (data.status === 'clarify' || data.status === 'troubleshoot') {
+            setClarification({
+                question: data.question,
+                options: data.options || [],
+                status: data.status, // 'clarify' or 'troubleshoot'
+                flow_id: data.flow_id // for troubleshooting
+            });
+        } else if (data.status === 'success' && data.ticket) {
+            if (clearClarificationOnResolve) {
+                setClarification(null); // Clear modal
+            }
+            setAnalysisResult({
+                category: data.ticket.category,
+                priority: data.ticket.priority,
+                technician: data.ticket.technician,
+                description: data.ticket.description // Might be updated by troubleshooting
+            });
+        } else if (data.status === 'open_pdf' && data.pdf_url) {
+            if (clearClarificationOnResolve) {
+                setClarification(null);
+            }
+            // Handle PDF opening logic here or pass it up
+            window.open(data.pdf_url, '_blank', 'noopener,noreferrer');
+        }
+    };
 
     const analyzeDescription = async (description) => {
-        // Skip chatbot analysis gracefully if no chatbot API base URL is configured
-        if (!API_URL || !description || description.trim().length < 5) return;
+        if (!description || description.trim().length < 5) return;
 
         setLoading(true);
         setError(null);
@@ -27,27 +65,7 @@ const useChatbot = () => {
                 description: description
             });
 
-            const data = response.data;
-
-            if (data.status === 'clarify' || data.status === 'troubleshoot') {
-                setClarification({
-                    question: data.question,
-                    options: data.options || [],
-                    status: data.status, // 'clarify' or 'troubleshoot'
-                    flow_id: data.flow_id // for troubleshooting
-                });
-            } else if (data.status === 'success') {
-                setAnalysisResult({
-                    category: data.ticket.category,
-                    priority: data.ticket.priority,
-                    technician: data.ticket.technician,
-                    description: data.ticket.description // Might be updated by troubleshooting
-                });
-            } else if (data.status === 'open_pdf') {
-                // Handle PDF opening logic here or pass it up
-                window.open(data.pdf_url, '_blank');
-            }
-
+            handleChatbotResponse(response.data, false);
         } catch (err) {
             console.error("Chatbot API Error:", err);
             setError("Failed to analyze description. Please select category manually.");
@@ -57,8 +75,6 @@ const useChatbot = () => {
     };
 
     const respondToClarification = async (selection, currentDescription) => {
-        // Skip clarification request gracefully if no chatbot API base URL is configured
-        if (!API_URL) return;
         setLoading(true);
         setError(null);
 
@@ -72,28 +88,7 @@ const useChatbot = () => {
 
         try {
             const response = await axios.post(API_URL, payload);
-            const data = response.data;
-
-            if (data.status === 'clarify' || data.status === 'troubleshoot') {
-                setClarification({
-                    question: data.question,
-                    options: data.options || [],
-                    status: data.status,
-                    flow_id: data.flow_id
-                });
-            } else if (data.status === 'success') {
-                setClarification(null); // Clear modal
-                setAnalysisResult({
-                    category: data.ticket.category,
-                    priority: data.ticket.priority,
-                    technician: data.ticket.technician,
-                    description: data.ticket.description
-                });
-            } else if (data.status === 'open_pdf') {
-                setClarification(null);
-                window.open(data.pdf_url, '_blank');
-            }
-
+            handleChatbotResponse(response.data, true);
         } catch (err) {
             console.error("Chatbot Clarification Error:", err);
             setError("Failed to process selection.");

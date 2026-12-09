@@ -33,7 +33,7 @@ const SuperAdminReportedMyIncidents = () => {
       dispatch(fetchAssignedByMeRequest({ serviceNum: user.serviceNum }));
     }
     dispatch(fetchAllUsersRequest());
-  }, [dispatch, user, location.pathname]);
+  }, [dispatch, user, location?.pathname]);
 
   if (loading) {
     return (
